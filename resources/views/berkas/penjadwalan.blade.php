@@ -1,6 +1,6 @@
 @extends('template.master')
 @section('content')
-<style>
+    <style>
         .blink {
             animation: blink 1.5s linear infinite;
         }
