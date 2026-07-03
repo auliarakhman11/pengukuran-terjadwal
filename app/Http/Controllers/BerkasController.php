@@ -502,4 +502,104 @@ class BerkasController extends Controller
 
         return redirect()->back()->with('success', 'Berkas dilanjutkan');
     }
+
+    public function exportPenjadwalan()
+    {
+        $spreadsheet = new Spreadsheet;
+
+        $spreadsheet->setActiveSheetIndex(0);
+        $spreadsheet->getActiveSheet()->setTitle('Data Penjadwalan');
+        $spreadsheet->getActiveSheet()->setCellValue('A1', '#');
+        $spreadsheet->getActiveSheet()->setCellValue('B1', 'No Sistem');
+        $spreadsheet->getActiveSheet()->setCellValue('C1', 'No Berkas');
+        $spreadsheet->getActiveSheet()->setCellValue('D1', 'Pemohon/Kuasa');
+        $spreadsheet->getActiveSheet()->setCellValue('E1', 'Jumlah Bidang');
+        $spreadsheet->getActiveSheet()->setCellValue('F1', 'Kelurahan');
+        $spreadsheet->getActiveSheet()->setCellValue('G1', 'Alamat');
+        $spreadsheet->getActiveSheet()->setCellValue('H1', 'Penjadwalan');
+        $spreadsheet->getActiveSheet()->setCellValue('I1', 'No WA');
+        $spreadsheet->getActiveSheet()->setCellValue('J1', 'Tanggal Input');
+        $spreadsheet->getActiveSheet()->setCellValue('K1', 'Kendala');
+
+        $style = array(
+            'font' => array(
+                'size' => 12
+            ),
+            'borders' => array(
+                'allBorders' => array(
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                ),
+            ),
+            'alignment' => array(
+                'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,
+            ),
+        );
+
+        $spreadsheet->getActiveSheet()->getStyle('A1:K1')->applyFromArray($style);
+
+
+        $spreadsheet->getActiveSheet()->getStyle('A1:K1')->getAlignment()->setWrapText(true);
+
+        $berkas = Berkas::where('proses_id', 1)->where('void', 0)->with(['pengukuran', 'pengukuran.petugas'])->orderBy('berkas.id', 'ASC')->get();
+
+        $kolom = 2;
+        $i = 1;
+        foreach ($berkas as $d) {
+            $spreadsheet->setActiveSheetIndex(0);
+            $spreadsheet->getActiveSheet()->setCellValue('A' . $kolom, $i++);
+            $spreadsheet->getActiveSheet()->setCellValue('B' . $kolom, $d->no_sistem);
+            $spreadsheet->getActiveSheet()->setCellValue('C' . $kolom, $d->no_berkas . '/' . $d->tahun);
+            $spreadsheet->getActiveSheet()->setCellValue('D' . $kolom, $d->nm_pemohon . '/' . $d->kuasa);
+            $spreadsheet->getActiveSheet()->setCellValue('E' . $kolom, $d->jml_bidang > 0 ? $d->jml_bidang . ' Bidang' : '-');
+            $spreadsheet->getActiveSheet()->setCellValue('F' . $kolom, $d->kelurahan);
+            $spreadsheet->getActiveSheet()->setCellValue('G' . $kolom, $d->alamat);
+            $penjadwalan = '';
+            if ($d->tgl_pengukuran) {
+                $penjadwalan .= date('d/m/Y', strtotime($d->tgl_pengukuran)) . '/';
+            } else {
+                $penjadwalan .= '-/';
+            }
+
+            if ($d->pengukuran) {
+                foreach ($d->pengukuran as $pe) {
+                    $penjadwalan .= $pe->petugas->name . ',';
+                }
+            } else {
+                $penjadwalan .= '-';
+            }
+
+
+            $spreadsheet->getActiveSheet()->setCellValue('H' . $kolom, $penjadwalan);
+            $spreadsheet->getActiveSheet()->setCellValue('I' . $kolom, $d->no_tlp);
+            $spreadsheet->getActiveSheet()->setCellValue('J' . $kolom, date('d/m/Y', strtotime($d->tgl)));
+            $spreadsheet->getActiveSheet()->setCellValue('K' . $kolom, $d->kendala);
+
+            $kolom++;
+        }
+
+        $batas = $kolom - 1;
+
+        $border_collom = array(
+            'borders' => array(
+                'allBorders' => array(
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                ),
+            )
+        );
+
+        $spreadsheet->getActiveSheet()->getStyle('A1:K' . $batas)->applyFromArray($border_collom);
+
+        foreach ($spreadsheet->getActiveSheet()->getColumnIterator() as $column) {
+            $spreadsheet->getActiveSheet()->getColumnDimension($column->getColumnIndex())->setAutoSize(true);
+        }
+
+        $writer = new Xlsx($spreadsheet);
+
+        header('Content-Type: application/vnd.ms-excel');
+        header('Content-Disposition: attachment;filename="Data Penjadwalan.xlsx"');
+        header('Cache-Control: max-age=0');
+
+        $writer->save('php://output');
+    }
 }

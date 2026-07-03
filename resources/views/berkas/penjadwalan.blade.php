@@ -13,6 +13,8 @@
                             <li class="breadcrumb-item">Dashboard</li>
                             <li class="breadcrumb-item active">Analytical</li>
                         </ul> --}}
+                        <a href="{{ route('exportPenjadwalan') }}" class="btn btn-xs btn-primary float-right">Export <i
+                                class="fas fa-file-excel"></i></a>
                     </div>
                     {{-- <div class="col-lg-6 col-md-6 col-sm-12">
                         <div class="d-flex flex-row-reverse">
@@ -33,7 +35,8 @@
             <div class="row justify-content-center clearfix row-deck">
                 <div class="col-12">
                     <div class="table-responsive">
-                        <table class="table js-basic-example dataTable table-custom" id="table" style="font-size: 12px;">
+                        <table class="table js-basic-example dataTable table-custom" id="table"
+                            style="font-size: 12px;">
                             <thead>
                                 <tr>
                                     <th>#</th>

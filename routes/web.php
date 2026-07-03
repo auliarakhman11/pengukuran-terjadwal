@@ -41,6 +41,8 @@ Route::middleware('auth')->group(function () {
     Route::get('dropPengkuran/{id}', [BerkasController::class, 'dropPengkuran'])->name('dropPengkuran');
     Route::post('addPengukuranPetugas', [BerkasController::class, 'addPengukuranPetugas'])->name('addPengukuranPetugas');
     Route::post('tutupBerkas', [BerkasController::class, 'tutupBerkas'])->name('tutupBerkas');
+
+    Route::get('exportPenjadwalan', [BerkasController::class, 'exportPenjadwalan'])->name('exportPenjadwalan');
     //endpenjadwalan
 
     //sps
