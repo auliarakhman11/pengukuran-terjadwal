@@ -1,5 +1,29 @@
 @extends('template.master')
 @section('content')
+
+<style>
+        .blink {
+            animation: blink 1.5s linear infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                background-color: rgb(245, 103, 103);
+                color: black;
+            }
+
+            50% {
+                background-color: rgb(252, 197, 96);
+                color: black;
+            }
+
+            100% {
+                background-color: rgb(219, 205, 109);
+                color: black;
+            }
+        }
+    </style>
+
     <div id="main-content">
         <div class="container-fluid">
             <div class="block-header">
@@ -55,7 +79,7 @@
                                     $i = 1;
                                 @endphp
                                 @foreach ($berkas as $d)
-                                    <tr>
+                                    <tr class="{{ $d->lama_tgl >= 21 ? 'blink' : '' }}">
                                         <td>{{ $i++ }}</td>
                                         <td>{{ $d->no_sistem }}</td>
                                         <td>{{ $d->nm_pemohon }}/<br>{{ $d->kuasa }}</td>

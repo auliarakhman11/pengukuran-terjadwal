@@ -170,4 +170,13 @@ class LaporanController extends Controller
             'sudah_dikur' => $sudah_dikur,
         ]);
     }
+
+    public function laporanTutupBerkas()
+    {
+        return view('laporan.laporanTutupBerkas', [
+            'title' => 'Laporan Berkas Ditutup',
+            'berkas' => Berkas::where('void', 0)->where('proses_id', 4)->with(['uploadFile', 'pengukuran', 'pengukuran.petugas'])->get(),
+        ]);
+    }
+
 }

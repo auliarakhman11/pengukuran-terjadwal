@@ -113,7 +113,7 @@ class BerkasController extends Controller
 
         return view('berkas.penjadwalan', [
             'title' => 'Penjadwalan',
-            'berkas' => Berkas::where('proses_id', 1)->where('void', 0)->with(['pengukuran', 'pengukuran.petugas'])->orderBy('berkas.id', 'ASC')->get(),
+            'berkas' => Berkas::select('berkas.*')->selectRaw("datediff(current_date(), berkas.updated_at) as lama_tgl")->where('proses_id', 1)->where('void', 0)->with(['pengukuran', 'pengukuran.petugas'])->orderBy('berkas.id', 'ASC')->get(),
             'petugas' => User::where('role_id', 3)->where('aktif', 1)->get(),
             'permohonan' => Permohonan::all(),
         ]);
@@ -282,7 +282,7 @@ class BerkasController extends Controller
 
         return view('berkas.pengecekan', [
             'title' => 'Pengecekan',
-            'berkas' => Berkas::where('proses_id', 5)->where('void', 0)->with(['uploadFile', 'pengukuran', 'pengukuran.petugas'])->orderBy('berkas.id', 'ASC')->get(),
+            'berkas' => Berkas::select('berkas.*')->selectRaw("datediff(current_date(), berkas.created_at) as lama_tgl")->where('proses_id', 5)->where('void', 0)->with(['uploadFile', 'pengukuran', 'pengukuran.petugas'])->orderBy('berkas.id', 'ASC')->get(),
             'petugas' => User::where('role_id', 3)->where('aktif', 1)->get(),
         ]);
     }
