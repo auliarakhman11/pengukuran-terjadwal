@@ -51,58 +51,59 @@
                 <nav id="left-sidebar-nav" class="sidebar-nav">
                     <ul id="main-menu" class="metismenu li_animation_delay">
                         <li
-                            class="{{ Request::is(['/', 'kalender', 'laporanPetugasUkur', 'laporanKendala', 'laporanSudahDiukur', 'laporanPerproses','laporanTutupBerkas']) ? 'active' : '' }}">
+                            class="{{ Request::is(['/', 'kalender', 'laporanPetugasUkur', 'laporanKendala', 'laporanSudahDiukur', 'laporanPerproses', 'laporanTutupBerkas']) ? 'active' : '' }}">
                             <a href="javascript:void(0)" class="has-arrow"><i
                                     class="fa fa-dashboard"></i><span>Laporan</span></a>
                             <ul>
-                                <li class="{{ Request::is('/') ? 'active' : '' }}"><a
-                                        href="{{ route('home') }}">Home</a></li>
-                                <li class="{{ Request::is('kalender') ? 'active' : '' }}"><a
-                                        href="{{ route('kalender') }}">Kalender</a></li>
-                                <li class="{{ Request::is('laporanPetugasUkur') ? 'active' : '' }}"><a
-                                        href="{{ route('laporanPetugasUkur') }}">Laporan Petugas ukur</a></li>
-                                <li class="{{ Request::is('laporanKendala') ? 'active' : '' }}"><a
-                                        href="{{ route('laporanKendala') }}">Laporan Berkas Kendala</a></li>
-                                <li class="{{ Request::is('laporanSudahDiukur') ? 'active' : '' }}"><a
-                                        href="{{ route('laporanSudahDiukur') }}">Laporan Berkas Sudah Diukur</a></li>
-                                <li class="{{ Request::is('laporanPerproses') ? 'active' : '' }}"><a
-                                        href="{{ route('laporanPerproses') }}">Laporan Perproses</a></li>
-                                <li class="{{ Request::is('laporanTutupBerkas') ? 'active' : '' }}"><a
-                                        href="{{ route('laporanTutupBerkas') }}">Laporan Berkas Ditutup</a></li>
+                                {{-- <li class="{{ Request::is('/') ? 'active' : '' }}"><a
+                                    href="{{ route('home') }}">Home</a>
+                        </li> --}}
+                        <li class="{{ Request::is('kalender') ? 'active' : '' }}"><a
+                                href="{{ route('kalender') }}">Kalender</a></li>
+                        <li class="{{ Request::is('laporanPetugasUkur') ? 'active' : '' }}"><a
+                                href="{{ route('laporanPetugasUkur') }}">Laporan Petugas ukur</a></li>
+                        <li class="{{ Request::is('laporanKendala') ? 'active' : '' }}"><a
+                                href="{{ route('laporanKendala') }}">Laporan Berkas Kendala</a></li>
+                        <li class="{{ Request::is('laporanSudahDiukur') ? 'active' : '' }}"><a
+                                href="{{ route('laporanSudahDiukur') }}">Laporan Berkas Sudah Diukur</a></li>
+                        <li class="{{ Request::is('laporanPerproses') ? 'active' : '' }}"><a
+                                href="{{ route('laporanPerproses') }}">Laporan Perproses</a></li>
+                        <li class="{{ Request::is('laporanTutupBerkas') ? 'active' : '' }}"><a
+                                href="{{ route('laporanTutupBerkas') }}">Laporan Berkas Ditutup</a></li>
 
 
-                            </ul>
-                        </li>
+                    </ul>
+                    </li>
 
-                        <li
-                            class="{{ Request::is(['loket', 'penjadwalan', 'spsBerkas', 'selesaiSpsBerkas', 'pengecekan']) ? 'active' : '' }}">
-                            <a href="javascript:void(0)" class="has-arrow"><i
-                                    class="fa fa-address-card"></i><span>Berkas</span></a>
-                            <ul>
-                                <li class="{{ Request::is('loket') ? 'active' : '' }}"><a
-                                        href="{{ route('loket') }}">Input Berkas</a></li>
-                                <li class="{{ Request::is('pengecekan') ? 'active' : '' }}"><a
-                                        href="{{ route('pengecekan') }}">Pengecekan</a></li>
-                                <li class="{{ Request::is('penjadwalan') ? 'active' : '' }}"><a
-                                        href="{{ route('penjadwalan') }}">Penjadwalan</a></li>
-                                <li class="{{ Request::is('spsBerkas') ? 'active' : '' }}"><a
-                                        href="{{ route('spsBerkas') }}">Cetak SPS</a></li>
-                                <li class="{{ Request::is('selesaiSpsBerkas') ? 'active' : '' }}"><a
-                                        href="{{ route('selesaiSpsBerkas') }}">Selesai SPS</a></li>
-                            </ul>
-                        </li>
+                    <li
+                        class="{{ Request::is(['loket', 'penjadwalan', 'spsBerkas', 'selesaiSpsBerkas', 'pengecekan']) ? 'active' : '' }}">
+                        <a href="javascript:void(0)" class="has-arrow"><i
+                                class="fa fa-address-card"></i><span>Berkas</span></a>
+                        <ul>
+                            <li class="{{ Request::is('loket') ? 'active' : '' }}"><a
+                                    href="{{ route('loket') }}">Input Berkas</a></li>
+                            <li class="{{ Request::is('pengecekan') ? 'active' : '' }}"><a
+                                    href="{{ route('pengecekan') }}">Pengecekan</a></li>
+                            <li class="{{ Request::is('penjadwalan') ? 'active' : '' }}"><a
+                                    href="{{ route('penjadwalan') }}">Penjadwalan</a></li>
+                            <li class="{{ Request::is('spsBerkas') ? 'active' : '' }}"><a
+                                    href="{{ route('spsBerkas') }}">Cetak SPS</a></li>
+                            <li class="{{ Request::is('selesaiSpsBerkas') ? 'active' : '' }}"><a
+                                    href="{{ route('selesaiSpsBerkas') }}">Selesai SPS</a></li>
+                        </ul>
+                    </li>
 
-                        <li class="{{ Request::is(['user']) ? 'active' : '' }}">
+                    <!-- <li class="{{ Request::is(['user']) ? 'active' : '' }}">
                             <a href="javascript:void(0)" class="has-arrow"><i
                                     class="fa fa-users"></i><span>Users</span></a>
                             <ul>
                                 <li class="{{ Request::is('user') ? 'active' : '' }}"><a
                                         href="{{ route('user') }}">Manajemen User</a></li>
                             </ul>
-                        </li>
+                        </li> -->
 
 
-                        {{-- <li>
+                    {{-- <li>
                             <a href="#App" class="has-arrow"><i class="fa fa-th-large"></i><span>Ready
                                     App</span></a>
                             <ul>
@@ -274,139 +275,139 @@
                     <li>
                         <a href="javascript:void(0);" class="media">
                             <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar1.jpg"
-                                alt="">
-                            <div class="media-body">
-                                <span class="name d-flex justify-content-between">Chris Fox <i
-                                        class="fa fa-heart-o font-12"></i></span>
-                                <span class="message">chrisfox@gmail.com</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="javascript:void(0);" class="media">
-                            <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar2.jpg"
-                                alt="">
-                            <div class="media-body">
-                                <span class="name d-flex justify-content-between">Joge Lucky <i
-                                        class="fa fa-heart-o font-12"></i></span>
-                                <span class="message">Jogelucky@gmail.com</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="javascript:void(0);" class="media">
-                            <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar3.jpg"
-                                alt="">
-                            <div class="media-body">
-                                <span class="name d-flex justify-content-between">Isabella <i
-                                        class="fa fa-heart-o font-12"></i></span>
-                                <span class="message">Isabella@gmail.com</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="javascript:void(0);" class="media">
-                            <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar4.jpg"
-                                alt="">
-                            <div class="media-body">
-                                <span class="name d-flex justify-content-between">Folisise Chosielie <i
-                                        class="fa fa-heart font-12"></i></span>
-                                <span class="message">FolisiseChosielie@gmail.com</span>
-                            </div>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="javascript:void(0);" class="media">
-                            <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar5.jpg"
-                                alt="">
-                            <div class="media-body">
-                                <span class="name d-flex justify-content-between">Alexander <i
-                                        class="fa fa-heart-o font-12"></i></span>
-                                <span class="message">Alexander@gmail.com</span>
-                            </div>
-                        </a>
-                    </li>
-                </ul>
-            </div> --}}
-            <div class="tab-pane" id="setting">
-                <h6>Choose Skin</h6>
-                <ul class="choose-skin list-unstyled">
-                    <li data-theme="purple">
-                        <div class="purple"></div>
-                    </li>
-                    <li data-theme="blue">
-                        <div class="blue"></div>
-                    </li>
-                    <li data-theme="cyan" class="active">
-                        <div class="cyan"></div>
-                    </li>
-                    <li data-theme="green">
-                        <div class="green"></div>
-                    </li>
-                    <li data-theme="orange">
-                        <div class="orange"></div>
-                    </li>
-                    <li data-theme="blush">
-                        <div class="blush"></div>
-                    </li>
-                    <li data-theme="red">
-                        <div class="red"></div>
-                    </li>
-                </ul>
+            alt="">
+            <div class="media-body">
+                <span class="name d-flex justify-content-between">Chris Fox <i
+                        class="fa fa-heart-o font-12"></i></span>
+                <span class="message">chrisfox@gmail.com</span>
+            </div>
+            </a>
+            </li>
+            <li>
+                <a href="javascript:void(0);" class="media">
+                    <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar2.jpg"
+                        alt="">
+                    <div class="media-body">
+                        <span class="name d-flex justify-content-between">Joge Lucky <i
+                                class="fa fa-heart-o font-12"></i></span>
+                        <span class="message">Jogelucky@gmail.com</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0);" class="media">
+                    <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar3.jpg"
+                        alt="">
+                    <div class="media-body">
+                        <span class="name d-flex justify-content-between">Isabella <i
+                                class="fa fa-heart-o font-12"></i></span>
+                        <span class="message">Isabella@gmail.com</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0);" class="media">
+                    <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar4.jpg"
+                        alt="">
+                    <div class="media-body">
+                        <span class="name d-flex justify-content-between">Folisise Chosielie <i
+                                class="fa fa-heart font-12"></i></span>
+                        <span class="message">FolisiseChosielie@gmail.com</span>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="javascript:void(0);" class="media">
+                    <img class="media-object" src="{{ asset('assets') }}/images/xs/avatar5.jpg"
+                        alt="">
+                    <div class="media-body">
+                        <span class="name d-flex justify-content-between">Alexander <i
+                                class="fa fa-heart-o font-12"></i></span>
+                        <span class="message">Alexander@gmail.com</span>
+                    </div>
+                </a>
+            </li>
+            </ul>
+        </div> --}}
+        <div class="tab-pane" id="setting">
+            <h6>Choose Skin</h6>
+            <ul class="choose-skin list-unstyled">
+                <li data-theme="purple">
+                    <div class="purple"></div>
+                </li>
+                <li data-theme="blue">
+                    <div class="blue"></div>
+                </li>
+                <li data-theme="cyan" class="active">
+                    <div class="cyan"></div>
+                </li>
+                <li data-theme="green">
+                    <div class="green"></div>
+                </li>
+                <li data-theme="orange">
+                    <div class="orange"></div>
+                </li>
+                <li data-theme="blush">
+                    <div class="blush"></div>
+                </li>
+                <li data-theme="red">
+                    <div class="red"></div>
+                </li>
+            </ul>
 
-                <ul class="list-unstyled font_setting mt-3">
-                    <li>
-                        <label class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" class="custom-control-input" name="font" value="font-nunito"
-                                checked="">
-                            <span class="custom-control-label">Nunito Google Font</span>
-                        </label>
-                    </li>
-                    <li>
-                        <label class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" class="custom-control-input" name="font" value="font-ubuntu">
-                            <span class="custom-control-label">Ubuntu Font</span>
-                        </label>
-                    </li>
-                    <li>
-                        <label class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" class="custom-control-input" name="font" value="font-raleway">
-                            <span class="custom-control-label">Raleway Google Font</span>
-                        </label>
-                    </li>
-                    <li>
-                        <label class="custom-control custom-radio custom-control-inline">
-                            <input type="radio" class="custom-control-input" name="font" value="font-IBMplex">
-                            <span class="custom-control-label">IBM Plex Google Font</span>
-                        </label>
-                    </li>
-                </ul>
+            <ul class="list-unstyled font_setting mt-3">
+                <li>
+                    <label class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" name="font" value="font-nunito"
+                            checked="">
+                        <span class="custom-control-label">Nunito Google Font</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" name="font" value="font-ubuntu">
+                        <span class="custom-control-label">Ubuntu Font</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" name="font" value="font-raleway">
+                        <span class="custom-control-label">Raleway Google Font</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" class="custom-control-input" name="font" value="font-IBMplex">
+                        <span class="custom-control-label">IBM Plex Google Font</span>
+                    </label>
+                </li>
+            </ul>
 
-                <ul class="list-unstyled mt-3">
-                    <li class="d-flex align-items-center mb-2">
-                        <label class="toggle-switch theme-switch">
-                            <input type="checkbox">
-                            <span class="toggle-switch-slider"></span>
-                        </label>
-                        <span class="ml-3">Enable Dark Mode!</span>
-                    </li>
-                    <li class="d-flex align-items-center mb-2">
-                        <label class="toggle-switch theme-rtl">
-                            <input type="checkbox">
-                            <span class="toggle-switch-slider"></span>
-                        </label>
-                        <span class="ml-3">Enable RTL Mode!</span>
-                    </li>
-                    <li class="d-flex align-items-center mb-2">
-                        <label class="toggle-switch theme-high-contrast">
-                            <input type="checkbox">
-                            <span class="toggle-switch-slider"></span>
-                        </label>
-                        <span class="ml-3">Enable High Contrast Mode!</span>
-                    </li>
-                </ul>
+            <ul class="list-unstyled mt-3">
+                <li class="d-flex align-items-center mb-2">
+                    <label class="toggle-switch theme-switch">
+                        <input type="checkbox">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                    <span class="ml-3">Enable Dark Mode!</span>
+                </li>
+                <li class="d-flex align-items-center mb-2">
+                    <label class="toggle-switch theme-rtl">
+                        <input type="checkbox">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                    <span class="ml-3">Enable RTL Mode!</span>
+                </li>
+                <li class="d-flex align-items-center mb-2">
+                    <label class="toggle-switch theme-high-contrast">
+                        <input type="checkbox">
+                        <span class="toggle-switch-slider"></span>
+                    </label>
+                    <span class="ml-3">Enable High Contrast Mode!</span>
+                </li>
+            </ul>
 
-                {{-- <hr>
+            {{-- <hr>
                 <h6>General Settings</h6>
                 <ul class="setting-list list-unstyled">
                     <li>
@@ -429,11 +430,11 @@
                     </li>
                 </ul> --}}
 
-                {{-- <a href="#" target="_blank" class="btn btn-block btn-primary">Buy this item</a>
+            {{-- <a href="#" target="_blank" class="btn btn-block btn-primary">Buy this item</a>
                 <a href="https://themeforest.net/user/wrraptheme/portfolio" target="_blank"
                     class="btn btn-block btn-secondary">View portfolio</a> --}}
-            </div>
-            {{-- <div class="tab-pane" id="question">
+        </div>
+        {{-- <div class="tab-pane" id="question">
                 <form>
                     <div class="input-group">
                         <div class="input-group-prepend">
@@ -459,6 +460,6 @@
                     </li>
                 </ul>
             </div> --}}
-        </div>
     </div>
+</div>
 </div>

@@ -5,8 +5,8 @@
             <td>{{ date('d/m/Y', strtotime($berkas->tgl_pengukuran)) }}</td>
         </tr>
         <tr>
-            <td>Pemohon</td>
-            <td>{{ $berkas->nm_pemohon }}</td>
+            <td>Pemegang Hak/Kuasa</td>
+            <td>{{ $berkas->nm_pemohon }} / {{ $berkas->kuasa }}</td>
         </tr>
         <tr>
             <td>Kelurahan/Desa</td>
@@ -19,7 +19,7 @@
         <tr>
             <td>No WA</td>
             <td><a href="https://api.whatsapp.com/send?phone=62{{ substr($berkas->no_tlp, 1) }}"
-                                                target="_blank">{{ $berkas->no_tlp }}</a></td>
+                    target="_blank">{{ $berkas->no_tlp }}</a></td>
         </tr>
     </thead>
     <tbody>

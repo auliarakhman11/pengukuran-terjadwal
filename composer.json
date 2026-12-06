@@ -11,6 +11,7 @@
         "hardevine/shoppingcart": "^3.1",
         "laravel/framework": "^9.11",
         "laravel/sanctum": "^2.14.1",
+        "laravel/socialite": "^5.31",
         "laravel/tinker": "^2.7",
         "phpoffice/phpspreadsheet": "^1.24",
         "psr/simple-cache": "^2.0",

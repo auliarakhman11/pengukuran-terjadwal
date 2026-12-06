@@ -64,7 +64,7 @@
                                     <th>#</th>
                                     <th>No Sistem</th>
                                     <th>No Berkas</th>
-                                    <th>Pemohon/<br>Kuasa</th>
+                                    <th>Pemegang Hak/<br>Kuasa</th>
                                     <th>Jumlah<br>Bidang</th>
                                     <th>Kelurahan</th>
                                     <th>Alamat</th>
@@ -106,11 +106,11 @@
                                         <td>
                                             @php
                                                 $text =
-                                                    'Halo%20Yth.%20Pemohon%20Layanan%20Pengukuran%20Pertanahan%20Kabupaten%20Banjar%0A%0A';
+                                                    'Halo%20Yth.%20Pemohon%20Layanan%20Pengukuran%20Pertanahan%20Kota%20Banjarbaru%0A%0A';
                                                 $text .=
                                                     'Jadwal%20pengukuran%20bidang%20tanah%20Anda%20telah%20ditentukan.%0A';
                                                 $text .=
-                                                    'Silahkan%20melakukan%20pendaftaran%20berkas%20dan%20pembayaran%20SPS%20di%20Loket%20Pendaftaran%20Kantor%20Pertanahan%20Kabupaten%20Banjar%20maksimal%203%20(tiga)%20hari%20kerja%20setelah%20Anda%20menerima%20pesan%20ini.%0A%0A';
+                                                    'Silahkan%20melakukan%20pendaftaran%20berkas%20dan%20pembayaran%20SPS%20di%20Loket%20Pendaftaran%20Kantor%20Pertanahan%20Kota%20Banjarbaru%20maksimal%203%20(tiga)%20hari%20kerja%20setelah%20Anda%20menerima%20pesan%20ini.%0A%0A';
                                                 $text .= 'Demikian%20kami%20sampaikan.%20Terima kasih.';
                                             @endphp
                                             {{-- <a href="https://api.whatsapp.com/send?phone=62{{ substr($d->no_tlp, 1) }}"
@@ -151,9 +151,9 @@
                                                     <a class="dropdown-item" href="#model_tutup_berkas{{ $d->id }}"
                                                         data-toggle="modal"><i class="fa fa-times-circle"
                                                             aria-hidden="true"></i> Tutup Berkas</a>
-                                                    <a class="dropdown-item" href="{{ route('dropBerkas', $d->id) }}"
+                                                    {{-- <a class="dropdown-item" href="{{ route('dropBerkas', $d->id) }}"
                                                         onclick="return confirm('Apakah anda yakin ingin menghapus berkas?')"><i
-                                                            class="fa fa-trash"></i> Hapus</a>
+                                                            class="fa fa-trash"></i> Hapus</a> --}}
 
                                                 </div>
                                             </div>
@@ -233,7 +233,7 @@
 
                                 <div class="col-md-6 col-12">
                                     <div class="form-group">
-                                        <label for="">Nama Pemohon</label>
+                                        <label for="">Nama Pemegang Hak</label>
                                         <input type="text" class="form-control" name="nm_pemohon"
                                             value="{{ $d->nm_pemohon }}" required>
                                     </div>

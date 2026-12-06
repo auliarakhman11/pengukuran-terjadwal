@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerkasController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\SsoController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -105,4 +106,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthController::class, 'login_page'])->name('loginPage');
     Route::post('login', [AuthController::class, 'login'])->name('login');
+
+    // SSO Authentication Routes
+    Route::get('/login/sso', [SsoController::class, 'redirect'])->name('sso.login');
+    Route::get('/sso/callback', [SsoController::class, 'callback'])->name('sso.callback');
 });

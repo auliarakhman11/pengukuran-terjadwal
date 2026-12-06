@@ -24,6 +24,7 @@
 
     <!-- MAIN Project CSS file -->
     <link rel="stylesheet" href="{{ asset('assets') }}/css/main.css">
+    <link rel="stylesheet" href="{{ asset('assets') }}/css/custom-bpn.css">
 
     <!-- Select2 -->
     <link rel="stylesheet" href="{{ asset('assets') }}/select2/css/select2.min.css">
@@ -36,10 +37,19 @@
     @endif
 
     @yield('chart')
-
+    <script>
+        (function() {
+            var theme = localStorage.getItem('theme');
+            if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
 </head>
 
-<body data-theme="light" class="font-nunito right_icon_toggle">
+<body class="font-nunito right_icon_toggle">
     <div id="wrapper" class="theme-cyan">
 
         <!-- Page Loader -->
@@ -101,9 +111,33 @@
     @yield('script')
 
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('.select').select2();
+        // Real-time synchronization with Portal SSO and other apps via storage event
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'theme') {
+                var newTheme = e.newValue || 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                document.body.setAttribute('data-theme', newTheme);
+                
+                var switchEl = document.querySelector('.theme-switch input[type="checkbox"]');
+                if (switchEl) {
+                    switchEl.checked = (newTheme === 'dark');
+                }
+                var hcSwitch = document.querySelector('.theme-high-contrast input[type="checkbox"]');
+                if (hcSwitch && newTheme !== 'high-contrast') {
+                    hcSwitch.checked = false;
+                }
+            }
+        });
 
+        $(document).ready(function() {
+            // Ensure sidebar native switch reflects current theme state from localStorage
+            var currentTheme = localStorage.getItem('theme');
+            var switchEl = document.querySelector('.theme-switch input[type="checkbox"]');
+            if (switchEl) {
+                switchEl.checked = (currentTheme === 'dark');
+            }
+
+            $('.select').select2();
             $('.select2bs4').select2({
                 theme: 'bootstrap4'
             });

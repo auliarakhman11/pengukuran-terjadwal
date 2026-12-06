@@ -31,4 +31,19 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'sso' => [
+        'base_url' => env('SSO_URL', env('SSO_BASE_URL', 'http://localhost:8000')),
+        'internal_url' => env('SSO_INTERNAL_URL'),
+        'client_id' => env('SSO_CLIENT_ID'),
+        'client_secret' => env('SSO_CLIENT_SECRET'),
+        'redirect' => env('SSO_REDIRECT', env('SSO_REDIRECT_URI', 'http://localhost:8002/sso/callback')),
+        'verify_ssl' => env('SSO_VERIFY_SSL', true),
+        'force_ipv4' => env('SSO_FORCE_IPV4', true),
+        'http_version' => env('SSO_HTTP_VERSION', '1.1'),
+        'resolve_ip' => env('SSO_RESOLVE_IP'),
+        'user_agent' => env('SSO_USER_AGENT', 'BPN-Banjarbaru-SSO-Client/1.0'),
+        'timeout' => (int) env('SSO_TIMEOUT', 30),
+        'connect_timeout' => (int) env('SSO_CONNECT_TIMEOUT', 15),
+    ],
+
 ];

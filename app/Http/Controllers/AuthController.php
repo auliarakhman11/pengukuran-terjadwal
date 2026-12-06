@@ -13,7 +13,11 @@ class AuthController extends Controller
 {
     public function login_page()
     {
-        return view('auth.login', ['title' => 'Login Page']);
+        if (session('error') || session('status')) {
+            return view('auth.login', ['title' => 'Login Page']);
+        }
+
+        return redirect()->route('sso.login');
     }
 
     public function login(Request $request)
@@ -57,13 +61,14 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
-        session()->forget('username');
-        session()->forget('role_id');
-        session()->forget('name');
-        return redirect(route('loginPage'))->with('success', 'Logout Berhasil');
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        $ssoBaseUrl = rtrim(config('services.sso.base_url', 'http://localhost:8000'), '/');
+        return redirect($ssoBaseUrl . '/logout');
     }
 
     public function block()

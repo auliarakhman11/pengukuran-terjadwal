@@ -43,7 +43,7 @@
                                     <th>#</th>
                                     <th>No Sistem</th>
                                     <th>Permohonan</th>
-                                    <th>Pemohon/<br>Kuasa</th>
+                                    <th>Pemegang Hak/<br>Kuasa</th>
                                     <th>Jumlah<br>Bidang</th>
                                     <th>Kelurahan</th>
                                     <th>Alamat</th>
@@ -159,7 +159,7 @@
 
                             <div class="col-md-6 col-12">
                                 <div class="form-group">
-                                    <label for="">Nama Pemohon</label>
+                                    <label for="">Pemegang Hak</label>
                                     <input type="text" class="form-control" name="nm_pemohon" required>
                                 </div>
                             </div>
@@ -280,7 +280,7 @@
 
                                 <div class="col-md-6 col-12">
                                     <div class="form-group">
-                                        <label for="">Nama Pemohon</label>
+                                        <label for="">Pemegang Hak</label>
                                         <input type="text" class="form-control" name="nm_pemohon"
                                             value="{{ $d->nm_pemohon }}" required>
                                     </div>
